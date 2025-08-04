@@ -1,0 +1,187 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+:root {
+  --bg-clr-body: hsl(225, 100%, 94%);
+  --bg-clr-card: hsl(225, 100%, 98%);
+
+  --clr-paragraph: hsl(224, 23%, 55%);
+
+  --clr-bg-btn: hsl(245, 75%, 52%);
+  --clr-btn-hover: hsl(245, 83%, 68%);
+  --clr-link: hsl(223, 47%, 23%);
+
+  --ff-primary: "Red Hat Display", sans-serif;
+}
+
+body {
+  background-image: url(images/pattern-background-desktop.svg);
+  background-color: var(--bg-clr-body);
+  background-repeat: no-repeat;
+  background-size: 100% 50%;
+  font-family: var(--ff-primary);
+  padding: 15px;
+}
+
+main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background-color: white;
+  max-width: 25rem;
+  border-radius: 1rem;
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.11);
+}
+
+.card__img {
+  background-image: url(images/illustration-hero.svg);
+  min-height: 180px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.card__content {
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card__title {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.card__desc {
+  color: var(--clr-paragraph);
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.card__price {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-clr-card);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.card__price-details-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.card__price-details {
+  color: var(--clr-paragraph);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+}
+
+.card__price-details-plan {
+  color: black;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.card__price-link {
+  font-weight: 700;
+}
+
+.card__price-link:hover {
+  text-decoration: none;
+}
+
+.card__btn-proceed {
+  background-color: var(--clr-bg-btn);
+  border: 0;
+  padding: 0.8rem;
+  width: 100%;
+  color: var(--bg-clr-card);
+  font-weight: 700;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.233);
+  transition: 0.5s;
+}
+
+.card__btn-proceed:hover {
+  background-color: var(--clr-btn-hover);
+}
+
+.card__btn-cancel {
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--clr-paragraph);
+  font-weight: 700;
+  transition: 0.5s;
+  background-color: var(--bg-clr-card);
+}
+
+.card__btn-cancel:hover {
+  color: rgba(0, 0, 0, 0.836);
+}
